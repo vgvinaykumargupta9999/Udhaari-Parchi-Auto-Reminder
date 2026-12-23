@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udhaari Parchi + Auto Reminder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Udhaari Parchi & Reminder</h1>
+      <p>Sirf Naam, Number aur Amount daalein — 1 click mein polite WhatsApp reminder bhejein.</p>
+    </header>
+
+    <!-- Total Summary Card -->
+    <section class="summary-card">
+      <div>
+        <span class="label">Total Baki Udhaari</span>
+        <h2 id="totalAmount">₹0</h2>
+      </div>
+      <div>
+        <span class="label">Total Customers</span>
+        <h2 id="totalCustomers">0</h2>
+      </div>
+    </section>
+
+    <!-- Shop Name Setting (Saved in localStorage) -->
+    <section class="card shop-setting">
+      <label for="shopName">Aapki Dukaan ka Naam (Message mein jayega)</label>
+      <input type="text" id="shopName" placeholder="e.g. Gupta General Store" />
+    </section>
+
+    <!-- Add Entry Form (Only 3 Main Fields) -->
+    <section class="card">
+      <h3>Nayi Udhaari Jodein</h3>
+      <form id="udhaariForm">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="custName">Customer ka Naam</label>
+            <input type="text" id="custName" placeholder="e.g. Ramesh Verma" required />
+          </div>
+          <div class="form-group">
+            <label for="custPhone">WhatsApp Number (10 digit)</label>
+            <input type="tel" id="custPhone" placeholder="e.g. 9876543210" maxlength="10" required />
+          </div>
+          <div class="form-group">
+            <label for="custAmount">Amount (₹)</label>
+            <input type="number" id="custAmount" placeholder="e.g. 1250" min="1" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-add">+ Parchi mein Jodein</button>
+      </form>
+    </section>
+
+    <!-- Search & Language Toggle -->
+    <section class="toolbar">
+      <input type="text" id="searchInput" placeholder="Naam ya number se khojein..." />
+      <select id="msgLang">
+        <option value="hinglish">Hindi / Hinglish Message</option>
+        <option value="english">English Message</option>
+      </select>
+    </section>
+
+    <!-- Customer List -->
+    <section class="list-section">
+      <h3>Baki Customers ki List</h3>
+      <div id="customerList" class="customer-list"></div>
+      <p id="emptyMsg" class="empty-msg">Abhi koi udhaari entry nahi hai. Upar se pehla customer jodein!</p>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
